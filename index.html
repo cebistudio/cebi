@@ -100,6 +100,20 @@ h2{width:fit-content;background:linear-gradient(90deg,#fff 30%,#7fc4ff 50%,#fff 
 pre::after{content:"▌";animation:imlec 1s steps(2,start) infinite}
 @keyframes imlec{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}h2{color:#fff;background:none}}
+.cekmece{margin-top:32px;max-width:640px;border:1px solid #7fc4ff66;border-radius:14px;background:#ffffff0d;overflow:hidden}
+.cekmece-bas{width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:none;border:0;color:var(--beyaz);font:800 1.15rem Sora,system-ui,sans-serif;cursor:pointer}
+.cekmece-bas svg{width:24px;height:24px;transition:transform .35s}
+.cekmece.acik .cekmece-bas svg{transform:rotate(180deg)}
+.cekmece-govde{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility .4s}
+.cekmece.acik .cekmece-govde{grid-template-rows:1fr;visibility:visible}
+.cekmece ul{overflow:hidden;min-height:0;list-style:none}
+.cekmece li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;min-height:68px;padding:12px 24px;border-top:1px solid #7fc4ff33;font-weight:600}
+.cekmece li a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:var(--beyaz);color:var(--mavi);font-weight:800;font-size:.9rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cekmece li a:hover{transform:translateY(-2px);box-shadow:0 0 24px #7fc4ffaa}
+.cekmece li a:active{transform:scale(.96)}
+.cekmece li a:focus-visible,.cekmece-bas:focus-visible{outline-offset:-3px}
+.cekmece li svg{width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.cekmece-govde,.cekmece-bas svg{transition:none}}
 </style>
 </head>
 <body>
@@ -152,6 +166,24 @@ pre::after{content:"▌";animation:imlec 1s steps(2,start) infinite}
     <div class="ic">
       <h2>CebiOS</h2>
       <p class="ozet" data-en="A fast, Linux-based operating system that uses its own kernel.">Kendi kernel’ini kullanan, Linux tabanlı, hızlı bir Linux işletim sistemi.</p>
+      <div class="cekmece">
+        <button class="cekmece-bas" type="button" aria-expanded="false" aria-controls="cekmece-ic">
+          <span>CebiOS</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="cekmece-govde" id="cekmece-ic">
+          <ul>
+            <li>CebiOS Linux</li>
+            <li>CebiPhone
+              <a href="https://github.com/cebistudio/cebi/releases/download/CebiPhone/CebiPhone.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                <span data-en="Download APK">APK İndir</span>
+              </a>
+            </li>
+            <li>CebiMessage</li>
+          </ul>
+        </div>
+      </div>
       <div class="liste">
         <div><h3 data-en="Linux-based">Linux tabanlı</h3><p data-en="Built on the solid, open foundation of Linux.">Linux’un sağlam temeli ve açık yapısı üzerine kuruldu.</p></div>
         <div><h3 data-en="Its own kernel">Kendi kernel’i</h3><p data-en="CebiOS runs on its own kernel, so the core of the system is shaped around what CebiOS needs.">CebiOS, kendine ait kernel ile çalışır. Böylece sistemin çekirdeği CebiOS’un ihtiyaçlarına göre şekillenir.</p></div>
@@ -181,7 +213,7 @@ addEventListener('scroll',()=>{
   const son=document.documentElement.scrollHeight-innerHeight;
   cubuk.style.transform=`scaleX(${son>0?scrollY/son:0})`;
 },{passive:true});
-document.querySelectorAll('section:not(.giris) h2,.ozet,.liste>div,.indir,pre').forEach(el=>el.classList.add('belir'));
+document.querySelectorAll('section:not(.giris) h2,.ozet,.cekmece,.liste>div,.indir,pre').forEach(el=>el.classList.add('belir'));
 document.querySelectorAll('.liste>div').forEach((el,i)=>el.style.transitionDelay=(i%3)*.15+'s');
 const bolumler=document.querySelectorAll('.belir');
 if('IntersectionObserver' in window){
@@ -224,6 +256,13 @@ addEventListener('pointerdown',takip);
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')sondur()});
 addEventListener('pointercancel',sondur);
 document.documentElement.addEventListener('mouseleave',sondur);
+const cekmece=document.querySelector('.cekmece'),bas=cekmece.querySelector('.cekmece-bas');
+let sabit=false;
+function cekmeceAc(acik){cekmece.classList.toggle('acik',acik);bas.setAttribute('aria-expanded',acik)}
+bas.addEventListener('click',()=>{sabit=!sabit;cekmeceAc(sabit)});
+cekmece.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')cekmeceAc(true)});
+cekmece.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!sabit)cekmeceAc(false)});
+document.querySelector('nav a[href="#cebios"]').addEventListener('click',()=>{sabit=true;cekmeceAc(true)});
 document.getElementById('yil').textContent=new Date().getFullYear();
 </script>
 </body>
