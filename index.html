@@ -48,9 +48,21 @@ footer{border-top:1px solid #ffffff22;color:var(--beyaz);text-align:center;paddi
   html{scroll-behavior:auto}
   .js .belir{opacity:1;transform:none;transition:none}
 }
+.parlama{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:5;opacity:0;transition:opacity .4s;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.14) 68%,rgba(255,255,255,.05) 82%,transparent 100%)}
+.parlama.acik{opacity:1}
+h1{animation:in 1.8s cubic-bezier(.2,.7,.2,1) .2s both,isilti 3.5s ease-in-out 2s infinite alternate}
+@keyframes in{
+  0%{opacity:0;transform:translateY(-120px);filter:blur(14px);text-shadow:0 0 0 transparent}
+  60%{opacity:1;filter:blur(0);text-shadow:0 0 24px #fff,0 0 60px #fff}
+  100%{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 18px #ffffff66}
+}
+@keyframes isilti{from{text-shadow:0 0 18px #ffffff66}to{text-shadow:0 0 30px #ffffffcc,0 0 60px #ffffff55}}
+@media(prefers-reduced-motion:reduce){h1{animation:none;text-shadow:0 0 18px #ffffff66}}
 </style>
 </head>
 <body>
+<div class="parlama" aria-hidden="true"></div>
 <header>
   <div class="bar">
     <a class="marka" href="#ust">Cebi</a>
@@ -129,6 +141,26 @@ function dilSec(d){
 }
 dil.addEventListener('click',()=>dilSec(document.documentElement.lang==='tr'?'en':'tr'));
 try{if(localStorage.getItem('dil')==='en')dilSec('en')}catch(e){}
+const parlama=document.querySelector('.parlama');
+const azHareket=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let hx=0,hy=0,x=0,y=0,kare=0;
+function ciz(){
+  const k=azHareket?1:.15;
+  x+=(hx-x)*k;y+=(hy-y)*k;
+  parlama.style.transform=`translate(${x}px,${y}px)`;
+  kare=Math.abs(hx-x)+Math.abs(hy-y)>.5?requestAnimationFrame(ciz):0;
+}
+function takip(e){
+  hx=e.clientX;hy=e.clientY;
+  if(!parlama.classList.contains('acik')){x=hx;y=hy;parlama.classList.add('acik')}
+  if(!kare)kare=requestAnimationFrame(ciz);
+}
+const sondur=()=>parlama.classList.remove('acik');
+addEventListener('pointermove',takip);
+addEventListener('pointerdown',takip);
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')sondur()});
+addEventListener('pointercancel',sondur);
+document.documentElement.addEventListener('mouseleave',sondur);
 document.getElementById('yil').textContent=new Date().getFullYear();
 </script>
 </body>
