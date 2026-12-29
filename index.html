@@ -59,6 +59,15 @@ h1{animation:in 1.8s cubic-bezier(.2,.7,.2,1) .2s both,isilti 3.5s ease-in-out 2
 }
 @keyframes isilti{from{text-shadow:0 0 18px #ffffff66}to{text-shadow:0 0 30px #ffffffcc,0 0 60px #ffffff55}}
 @media(prefers-reduced-motion:reduce){h1{animation:none;text-shadow:0 0 18px #ffffff66}}
+.indir{margin-top:48px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.indir a{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;border-radius:14px;background:var(--beyaz);color:var(--mavi);font-weight:800;font-size:1.1rem;text-decoration:none;box-shadow:0 0 24px #7fc4ff66;transition:transform .25s,box-shadow .25s,background-color .25s}
+.indir a:hover{transform:translateY(-3px);background:var(--buz);box-shadow:0 0 14px #fff,0 0 44px #7fc4ffaa}
+.indir a:active{transform:translateY(0) scale(.96);box-shadow:0 0 12px #7fc4ff88;transition-duration:.08s}
+.indir svg{width:24px;height:24px;flex:none;transition:transform .25s}
+.indir a:hover svg{transform:translateY(3px)}
+.indir small{font-size:.8rem;color:#b9d9ff}
+@media(max-width:700px){.indir{align-items:stretch;text-align:center}.indir a{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.indir a,.indir svg{transition:none}}
 </style>
 </head>
 <body>
@@ -93,6 +102,13 @@ h1{animation:in 1.8s cubic-bezier(.2,.7,.2,1) .2s both,isilti 3.5s ease-in-out 2
         <div><h3 data-en="Code in many languages">Çok dilli kodlama</h3><p data-en="Use nearly every programming language in one app, on your phone or tablet.">Neredeyse bütün yazılım dillerini tek uygulamada, telefonunuzdan veya tabletinizden kullanın.</p></div>
         <div><h3 data-en="Coding lessons">Kodlama eğitimi</h3><p data-en="Start from scratch or sharpen your skills. Try the code you learn right away, in the same place.">Sıfırdan başlayın ya da bilginizi ilerletin. Öğrendiğiniz kodu aynı yerde hemen deneyin.</p></div>
         <div><h3 data-en="APK building">APK derleme</h3><p data-en="Turn your project into an APK without a computer, then install it on your phone, test it and share it.">Projenizi bilgisayara ihtiyaç duymadan APK dosyasına dönüştürün, telefonunuza kurup test edin ve paylaşın.</p></div>
+      </div>
+      <div class="indir">
+        <a href="https://github.com/cebistudio/cebi/releases/download/CebiKod/CebiKod.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span data-en="Download APK">APK İndir</span>
+        </a>
+        <small>CebiKod • Android APK</small>
       </div>
       <pre data-en='print("Hello, KodCebi!")'>print("Merhaba, KodCebi!")</pre>
     </div>
