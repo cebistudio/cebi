@@ -6,7 +6,7 @@ We believe great software should be **fast, intuitive, and thoughtfully designed
 
 ---
 
-## 🎯 What We Focus On
+## What We Focus On
 - **Clean Design:** Modern, minimal, and refined interfaces that feel natural to use.
 - **Performance First:** Lightweight apps optimized for speed and reliability.
 - **User-Centered Development:** Practical tools shaped by real-world feedback and continuous iteration.
@@ -14,7 +14,7 @@ We believe great software should be **fast, intuitive, and thoughtfully designed
 
 ---
 
-## 🚀 Featured Projects
+## Featured Projects
 
 ### [CebiKod](https://github.com/cebistudio/cebi/releases/tag/CebiKod)
 Our flagship Android application, built to deliver a fast, streamlined, and user-friendly mobile experience.
