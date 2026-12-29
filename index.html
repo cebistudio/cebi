@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cebi Studio</title>
+<meta name="description" content="Cebi Studio'nun ürünleri: Android için kodlama uygulaması KodCebi ve Linux tabanlı işletim sistemi CebiOS.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--koyu:#06163a;--mavi:#1257e6;--acik:#7fc4ff;--buz:#eaf3ff;--beyaz:#fff;--metin:#102045}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Sora,system-ui,sans-serif;background:var(--buz);color:var(--metin);line-height:1.7}
+header{position:sticky;top:0;z-index:10;background:var(--koyu);color:var(--beyaz)}
+.bar{max-width:1040px;margin:auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.marka{font-size:1.5rem;font-weight:800;color:var(--beyaz);text-decoration:none}
+nav{display:flex;gap:32px}
+nav a{color:var(--beyaz);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--acik)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acik);outline-offset:3px}
+.menu{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu span{display:block;width:26px;height:3px;margin:5px auto;background:var(--beyaz);border-radius:2px;transition:.25s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.giris{background:linear-gradient(170deg,var(--koyu),var(--mavi));color:var(--beyaz);min-height:80vh;display:flex;align-items:center}
+.ic{max-width:1040px;width:100%;margin:auto;padding:80px 24px}
+h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.1;font-weight:800;max-width:14ch}
+.giris p{margin-top:24px;font-size:1.15rem;max-width:46ch;color:#d5e8ff}
+h2{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.2;font-weight:800;color:var(--mavi)}
+.ozet{font-size:1.2rem;max-width:60ch;margin-top:12px}
+.liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin-top:48px}
+.liste div{border-top:4px solid var(--mavi);padding-top:16px}
+h3{font-size:1.15rem;margin-bottom:8px}
+#cebios{background:var(--koyu);color:var(--beyaz)}
+#cebios h2{color:var(--acik)}
+#cebios .liste div{border-color:var(--acik)}
+pre{margin-top:48px;padding:20px;overflow-x:auto;border-radius:10px;font:400 .95rem/1.8 'JetBrains Mono',monospace;background:var(--koyu);color:var(--acik)}
+footer{background:var(--mavi);color:var(--beyaz);text-align:center;padding:28px 24px}
+.js .belir{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .7s}
+.js .belir.gorundu{opacity:1;transform:none}
+@media(max-width:700px){
+  .menu{display:block}
+  nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--koyu);border-top:1px solid #ffffff22}
+  nav.acik{display:flex}
+  nav a{padding:16px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .belir{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="marka" href="#ust">Cebi</a>
+    <button class="menu" aria-label="Menü" aria-expanded="false" aria-controls="gezinme"><span></span><span></span><span></span></button>
+    <nav id="gezinme">
+      <a href="#kodcebi">KodCebi</a>
+      <a href="#cebios">CebiOS</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="giris" id="ust">
+    <div class="ic">
+      <h1>Yazılım cebinizde başlar.</h1>
+      <p>Cebi Studio; Android’de kod yazmanız için KodCebi’yi, bilgisayarınız için CebiOS’u geliştiriyor.</p>
+    </div>
+  </section>
+
+  <section id="kodcebi">
+    <div class="ic belir">
+      <h2>KodCebi</h2>
+      <p class="ozet">Android cihazınızı bir geliştirme ortamına dönüştürün. Neredeyse tüm yazılım dilleriyle kod yazın, öğrenin ve uygulamanızı derleyin.</p>
+      <div class="liste">
+        <div><h3>Çok dilli kodlama</h3><p>Neredeyse bütün yazılım dillerini tek uygulamada, telefonunuzdan veya tabletinizden kullanın.</p></div>
+        <div><h3>Kodlama eğitimi</h3><p>Sıfırdan başlayın ya da bilginizi ilerletin. Öğrendiğiniz kodu aynı yerde hemen deneyin.</p></div>
+        <div><h3>APK derleme</h3><p>Projenizi bilgisayara ihtiyaç duymadan APK dosyasına dönüştürün, telefonunuza kurup test edin ve paylaşın.</p></div>
+      </div>
+      <pre>print("Merhaba, KodCebi!")</pre>
+    </div>
+  </section>
+
+  <section id="cebios">
+    <div class="ic belir">
+      <h2>CebiOS</h2>
+      <p class="ozet">Kendi kernel’ini kullanan, Linux tabanlı, hızlı bir Linux işletim sistemi.</p>
+      <div class="liste">
+        <div><h3>Linux tabanlı</h3><p>Linux’un sağlam temeli ve açık yapısı üzerine kuruldu.</p></div>
+        <div><h3>Kendi kernel’i</h3><p>CebiOS, kendine ait kernel ile çalışır. Böylece sistemin çekirdeği CebiOS’un ihtiyaçlarına göre şekillenir.</p></div>
+        <div><h3>Hız odaklı</h3><p>Hızlı açılan ve akıcı çalışan bir kullanım deneyimi için tasarlandı.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yil">2026</span> Cebi Studio</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const dugme=document.querySelector('.menu'),menu=document.getElementById('gezinme');
+function ayarla(acik){menu.classList.toggle('acik',acik);dugme.setAttribute('aria-expanded',acik)}
+dugme.addEventListener('click',()=>ayarla(!menu.classList.contains('acik')));
+menu.addEventListener('click',e=>{if(e.target.tagName==='A')ayarla(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ayarla(false)});
+const bolumler=document.querySelectorAll('.belir');
+if('IntersectionObserver' in window){
+  const gozlem=new IntersectionObserver(k=>k.forEach(g=>{
+    if(g.isIntersecting){g.target.classList.add('gorundu');gozlem.unobserve(g.target)}
+  }),{threshold:.1});
+  bolumler.forEach(b=>gozlem.observe(b));
+}else bolumler.forEach(b=>b.classList.add('gorundu'));
+document.getElementById('yil').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
